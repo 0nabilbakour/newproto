@@ -7,76 +7,48 @@
 <meta name="theme-color" content="#F4F5F7">
 <title>Selfcare app prototype</title>
 <style>
-  :root { --page: #F4F5F7; --card: #FFFFFF; --ink: #110E1B; --text: #24212E; --label: #55525F; --red: #E00800;
-    --rule: rgba(0,0,0,0.13); }
+  :root { --page: #F4F5F7; --ink: #110E1B; --label: #55525F; --red: #E00800; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--page); color: var(--text);
-    font: 19px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  html, body { margin: 0; background: var(--page); color: var(--ink);
+    font: 19px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
   main { max-width: 480px; margin: 0 auto; padding: calc(40px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); }
+  .logo { display: block; width: 132px; height: auto; }
+  h1 { margin: 28px 0 28px; font-size: 34px; line-height: 1.15; font-weight: 700; }
 
-  .logo { display: block; width: 128px; height: auto; }
-  .lead { margin: 24px 0 28px; color: var(--text); }
-  .lead b { display: block; font-size: 26px; line-height: 1.2; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
-  .lead span { color: var(--label); }
-
-  /* The steps: one card, each step its own block, a clear rule between them */
-  .steps { background: var(--card); border-radius: 20px; border: 0.5px solid rgba(0,0,0,0.08); overflow: hidden; }
-  .step { padding: 24px 20px; }
-  .step + .step { border-top: 1px solid var(--rule); }
-  .head { display: flex; align-items: center; gap: 14px; }
-  .num { flex: none; width: 40px; height: 40px; border-radius: 999px; background: var(--ink); color: #fff;
-    font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
-  .head h2 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600; color: var(--ink); }
-  .step p { margin: 10px 0 0 54px; color: var(--label); }
-
-  .app { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 12px; border-radius: 16px;
-    background: var(--page); }
-  .icon { flex: none; width: 56px; height: 56px; border-radius: 13px; overflow: hidden;
-    border: 0.5px solid rgba(0,0,0,0.08); background: #fff; }
-  .icon img { width: 100%; height: 100%; display: block; }
-  .app span { display: block; color: var(--ink); font-weight: 500; }
-  .app small { display: block; color: var(--label); font-size: 17px; }
-
-  .pill { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; margin-top: 16px;
-    border-radius: 999px; font-size: 19px; font-weight: 600; text-decoration: none;
-    -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
-  .pill:active { transform: scale(0.98); }
-  .dark { background: var(--ink); color: #fff; }
-  .primary { background: var(--red); color: #fff; }
-  .step p.after { margin: 12px 0 0; text-align: center; font-size: 17px; }
-  .foot { margin: 20px 4px 0; color: var(--label); font-size: 15px; }
-  @media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
+  .step { background: #fff; border-radius: 24px; border: 1px solid rgba(0,0,0,0.08); padding: 28px 24px; }
+  .step + .step { margin-top: 16px; }
+  .head { display: flex; align-items: center; gap: 16px; }
+  .num { flex: none; width: 48px; height: 48px; border-radius: 999px; background: var(--ink); color: #fff;
+    font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; }
+  .step p { margin: 16px 0 0; color: var(--label); font-size: 21px; }
+  .pill { display: flex; align-items: center; justify-content: center; min-height: 68px; margin-top: 20px;
+    border-radius: 999px; font-size: 22px; font-weight: 700; text-decoration: none; color: #fff;
+    -webkit-tap-highlight-color: transparent; }
+  .pill:active { opacity: 0.85; }
+  .dark { background: var(--ink); }
+  .primary { background: var(--red); }
 </style>
 </head>
 <body>
 <main>
   <img class="logo" src="logo.svg" alt="Maroc Telecom">
-  <p class="lead"><b>Selfcare app prototype</b><span>Try it on your iPhone in 3 steps.</span></p>
+  <h1>Selfcare app prototype</h1>
 
-  <div class="steps">
     <section class="step">
-      <div class="head"><span class="num">1</span><h2>Get Expo Go</h2></div>
-      <div class="app">
-        <span class="icon"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7e/9a/56/7e9a560d-1546-759c-161c-70fdbf723bc8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="" onerror="this.remove()"></span>
-        <div><span>Expo Go</span><small>Free on the App Store</small></div>
-      </div>
-      <a class="pill dark" href="https://apps.apple.com/app/expo-go/id982107779">Get Expo Go</a>
+      <div class="head"><span class="num">1</span><h2>Install Expo Go</h2></div>
+      <a class="pill dark" href="https://apps.apple.com/app/expo-go/id982107779">Get it on the App Store</a>
     </section>
-
     <section class="step">
       <div class="head"><span class="num">2</span><h2>Sign in to Expo Go</h2></div>
-      <p>Log in with the account we sent you.</p>
+      <p>Use the account we sent you.</p>
     </section>
-
     <section class="step">
-      <div class="head"><span class="num">3</span><h2>Open the prototype</h2></div>
+      <div class="head"><span class="num">3</span><h2>Open it</h2></div>
       <a class="pill primary" href="exp://u.expo.dev/d859818a-1541-48a2-b8f4-2a596b010edf?channel-name=agency">Open the prototype</a>
-      <p class="after">When Safari asks, tap Open.</p>
+      <p>When Safari asks, tap Open.</p>
     </section>
-  </div>
-
-  <p class="foot">Prototype for review. Sample data only.</p>
 </main>
 </body>
 </html>
