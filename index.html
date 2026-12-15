@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F5F7">
+<title>New Proto</title>
+<style>
+  :root { --page: #F4F5F7; --card: #FFFFFF; --ink: #110E1B; --label: #6B6878; --red: #E00800; --quiet: #E7E6EC; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink);
+    font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  main { max-width: 440px; margin: 0 auto; padding: calc(56px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; margin: 0; }
+  .lead { color: var(--label); margin: 8px 0 0; }
+  h2 { font-size: 16px; font-weight: 400; margin: 32px 0 10px; }
+  h2 b { font-weight: 400; color: var(--label); margin-right: 6px; }
+
+  /* Step 1: Expo Go, its own card, the whole card goes to the App Store */
+  .app { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 14px; background: var(--card);
+    border-radius: 20px; border: 0.5px solid rgba(0,0,0,0.08); text-decoration: none; color: inherit;
+    -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
+  .app:active { transform: scale(0.98); }
+  .icon { flex: none; width: 56px; height: 56px; border-radius: 13px; background: #000; overflow: hidden;
+    border: 0.5px solid rgba(0,0,0,0.08); }
+  .icon img { width: 100%; height: 100%; display: block; }
+  .app .name { flex: 1; min-width: 0; }
+  .app .name span { display: block; }
+  .app .name small { display: block; color: var(--label); font-size: 15px; }
+  .get { flex: none; background: var(--quiet); color: var(--ink); border-radius: 999px; padding: 8px 18px;
+    font-size: 15px; font-weight: 500; }
+  .note { color: var(--label); font-size: 15px; margin: 10px 2px 0; }
+
+  /* Step 3: open the prototype */
+  .pill { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px;
+    border-radius: 999px; font-size: 17px; font-weight: 500; text-decoration: none;
+    -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
+  .pill:active { transform: scale(0.98); }
+  .primary { background: var(--red); color: #fff; }
+
+  .desk { display: none; }
+  .desk img { width: 220px; height: 220px; background: #fff; border-radius: 20px; padding: 12px; margin-top: 16px; }
+  body.is-desk .phone-only { display: none; }
+  body.is-desk .desk { display: block; }
+  @media (prefers-reduced-motion: reduce) { .app, .pill { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>New Proto</h1>
+  <p class="lead">The prototype, on your iPhone.</p>
+
+  <div class="phone-only">
+    <h2><b>1</b>Get Expo Go</h2>
+    <a class="app" href="https://apps.apple.com/app/expo-go/id982107779">
+      <span class="icon"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7e/9a/56/7e9a560d-1546-759c-161c-70fdbf723bc8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="" onerror="this.remove()"></span>
+      <span class="name"><span>Expo Go</span><small>Free on the App Store</small></span>
+      <span class="get">Get</span>
+    </a>
+
+    <h2><b>2</b>Sign in to Expo Go</h2>
+    <p class="note" style="margin-top:0">Open it once and sign in with the account we sent you.</p>
+
+    <h2><b>3</b>Open the prototype</h2>
+    <a class="pill primary" href="exp://u.expo.dev/d859818a-1541-48a2-b8f4-2a596b010edf?channel-name=agency">Open New Proto</a>
+    <p class="note">Tap Open when Safari asks.</p>
+  </div>
+
+  <div class="desk">
+    <p class="lead">Open this page on your iPhone: scan it with the camera.</p>
+    <img src="qr.png" alt="QR code for this page">
+  </div>
+</main>
+<script>
+  // On a computer the Expo Go link can't open: show the QR to this page instead.
+  var touch = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  if (!touch) document.body.classList.add('is-desk');
+</script>
+</body>
+</html>
