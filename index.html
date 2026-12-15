@@ -41,7 +41,6 @@
   .primary { background: var(--red); color: #fff; }
 
   .desk { display: none; }
-  .desk img { width: 220px; height: 220px; background: #fff; border-radius: 20px; padding: 12px; margin-top: 16px; }
   body.is-desk .phone-only { display: none; }
   body.is-desk .desk { display: block; }
   @media (prefers-reduced-motion: reduce) { .app, .pill { transition: none; } }
@@ -69,12 +68,12 @@
   </div>
 
   <div class="desk">
-    <p class="lead">Open this page on your iPhone: scan it with the camera.</p>
-    <img src="qr.png" alt="QR code for this page">
+    <h2>Open this link on your iPhone</h2>
+    <p class="note" style="margin-top:0">New Proto runs on iPhone, in Expo Go.</p>
   </div>
 </main>
 <script>
-  // On a computer the Expo Go link can't open: show the QR to this page instead.
+  // On a computer the Expo Go link can't open: say to open the link on the iPhone.
   var touch = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
   if (!touch) document.body.classList.add('is-desk');
 </script>
