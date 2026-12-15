@@ -40,9 +40,6 @@
   .pill:active { transform: scale(0.98); }
   .primary { background: var(--red); color: #fff; }
 
-  .desk { display: none; }
-  body.is-desk .phone-only { display: none; }
-  body.is-desk .desk { display: block; }
   @media (prefers-reduced-motion: reduce) { .app, .pill { transition: none; } }
 </style>
 </head>
@@ -51,7 +48,7 @@
   <h1>New Proto</h1>
   <p class="lead">The prototype, on your iPhone.</p>
 
-  <div class="phone-only">
+  <div>
     <h2><b>1</b>Get Expo Go</h2>
     <a class="app" href="https://apps.apple.com/app/expo-go/id982107779">
       <span class="icon"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7e/9a/56/7e9a560d-1546-759c-161c-70fdbf723bc8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="" onerror="this.remove()"></span>
@@ -67,15 +64,6 @@
     <p class="note">Tap Open when Safari asks.</p>
   </div>
 
-  <div class="desk">
-    <h2>Open this link on your iPhone</h2>
-    <p class="note" style="margin-top:0">New Proto runs on iPhone, in Expo Go.</p>
-  </div>
 </main>
-<script>
-  // On a computer the Expo Go link can't open: say to open the link on the iPhone.
-  var touch = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-  if (!touch) document.body.classList.add('is-desk');
-</script>
 </body>
 </html>
